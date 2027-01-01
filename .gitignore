@@ -1,0 +1,4 @@
+# Your own Google Maps saves and lookups stay out of the repository
+data/saved.json
+saves/
+__pycache__/

@@ -1,0 +1,47 @@
+# Finds new weekend picks with an AI model and commits the updated events.json.
+# It only runs when you start it from the Actions tab (Run workflow).
+# To run it on a schedule, remove the # in front of the two schedule lines below.
+# Needs the repository secret ANTHROPIC_API_KEY (or OPENAI_API_KEY with provider openai).
+name: Find new picks
+
+on:
+  workflow_dispatch:
+    inputs:
+      provider:
+        description: "anthropic or openai"
+        default: "anthropic"
+      model:
+        description: "Model name (leave empty for the provider's default)"
+        default: ""
+  # schedule:
+  #   - cron: "15 12 * * 3,4"   # Wednesday and Thursday, 12:15 UTC (7:15 AM Eastern in winter)
+
+permissions:
+  contents: write
+
+jobs:
+  find-picks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install the AI client
+        run: |
+          if [ "${{ inputs.provider || 'anthropic' }}" = "openai" ]; then pip install openai; else pip install anthropic; fi
+      - name: Find new picks
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          AROUND_DC_PROVIDER: ${{ inputs.provider || 'anthropic' }}
+          AROUND_DC_MODEL: ${{ inputs.model }}
+        run: python3 scripts/find_picks.py
+      - name: Commit the new picks
+        run: |
+          if git diff --quiet data/events.json; then echo "No changes."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/events.json
+          git commit -m "Update weekend picks"
+          git push

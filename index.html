@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Around DC</title>
+<meta name="theme-color" content="#0f1c38">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Around DC">
 <meta name="description" content="A weekend planner of things to do from Baltimore to Northern Virginia and Southern Maryland: jazz, comedy, theater, lights, skating, markets, exhibits, sports, hikes and perfume shops. Filter picks by day, area and kind, see them on a map with distances, save favorites into a weekend plan, rate them up or down, and see restaurants and bars near each pick. Like an events guide or a city weekend app.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;800&display=swap" rel="stylesheet">
@@ -271,7 +277,7 @@ const BOX={region:[37.95,39.6,-77.95,-76.15],dc:[38.79,38.98,-77.16,-76.9],bal:[
 const K0=Math.cos(38.85*Math.PI/180),LIM=[37.95,39.6,-77.95,-76.15];
 let BM=null,BMP=null,BMtried=false,V=null,MW=0,MH=0,MLIST=[],MG={},sMin=1,mapMoved=false,mapRaf=0;
 const cw=r=>'M'+r.map(p=>(p[0]*K0).toFixed(4)+' '+(-p[1]).toFixed(4)).join('L');
-function loadBM(){if(BMtried)return;BMtried=true;fetch('basemap.json').then(r=>r.ok?r.json():null).then(j=>{if(!j)return;BM=j;
+function loadBM(){if(BMtried)return;BMtried=true;fetch('data/basemap.json').then(r=>r.ok?r.json():null).then(j=>{if(!j)return;BM=j;
  const poly=a=>a.map(p=>p.map(r=>cw(r)+'Z').join('')).join('');
  BMP={water:poly(j.water||[]),urban:poly(j.urban||[]),rivers:(j.rivers||[]).map(cw).join('')};['o','s','p','m'].forEach(k=>BMP[k]=((j.roads||{})[k]||[]).map(cw).join(''));
  if(tab()==='map')drawMap(EV.filter(e=>shown(e)))}).catch(()=>{})}
@@ -352,11 +358,12 @@ addEventListener('touchstart',e=>{const t=e.touches[0];ok=e.touches.length===1&&
 addEventListener('touchend',e=>{if(!ok)return;ok=false;const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.6&&Date.now()-st<700)go(dx<0?1:-1)},{passive:true});
 addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});
 
-async function heroPhoto(){try{const r=await fetch('hero.jpg');if(!r.ok)return;const u=URL.createObjectURL(await r.blob());const im=$('#heroimg');im.onload=()=>$('.band').classList.add('photo');im.src=u}catch(err){}}
+async function heroPhoto(){try{const r=await fetch('assets/hero.jpg');if(!r.ok)return;const u=URL.createObjectURL(await r.blob());const im=$('#heroimg');im.onload=()=>$('.band').classList.add('photo');im.src=u}catch(err){}}
 heroPhoto();
-async function load(){try{const[r1,r2]=await Promise.all([fetch('events.json'),fetch('food.json')]);const j=await r1.json();BASE=j.events||[];if(j.home)HOME=j.home;savedHome();FOOD=await r2.json();
+async function load(){try{const[r1,r2]=await Promise.all([fetch('data/events.json'),fetch('data/food.json')]);const j=await r1.json();BASE=j.events||[];if(j.home)HOME=j.home;savedHome();FOOD=await r2.json();
   if(j.updated)$('#sub').textContent=BASE.length+' weekend picks · updated '+fD(j.updated)}catch(err){$('#view').innerHTML='<p class="empty">The picks didn\'t load. Try reloading the page.</p>';return}
- try{const r=await fetch('shops.json');if(r.ok){const s=await r.json();if(Array.isArray(s?.shops))SHOPS=s.shops.filter(x=>typeof x.lat==='number'&&typeof x.lng==='number')}}catch(err){}
+ try{const r=await fetch('data/shops.json');if(r.ok){const s=await r.json();if(Array.isArray(s?.shops))SHOPS=s.shops.filter(x=>typeof x.lat==='number'&&typeof x.lng==='number')}}catch(err){}
+ try{const r=await fetch('data/saved.json');if(r.ok){const s=await r.json();if(Array.isArray(s))SAVED=s.filter(x=>typeof x.lat==='number'&&typeof x.lng==='number')}}catch(err){}
  rebuild();ro.observe(document.body);connect()}
 const nk=t=>String(t||'').toLowerCase().replace(/[^a-z]/g,'').slice(0,6);
 function rebuild(){const sh=SHOPS.filter(s=>!BASE.some(e=>e.kind==='Perfume'&&mi(e.lat,e.lng,s.lat,s.lng)<0.05&&nk(e.title)===nk(s.title)));const seen=new Set(BASE.concat(sh).map(e=>(e.title+e.start).toLowerCase()));EV=BASE.concat(sh,EXTRA.filter(e=>!seen.has((e.title+e.start).toLowerCase())));byId={};EV.forEach(e=>byId[e.id]=e);render()}
@@ -368,5 +375,6 @@ addEventListener('pagehide',()=>{try{sessionStorage.setItem(VK,JSON.stringify(S)
 let sv={};try{sv=JSON.parse(sessionStorage.getItem(VK)||'{}')||{}}catch(err){}start(sv);
 }
 </script>
+<script>if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 </body>
 </html>

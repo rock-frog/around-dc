@@ -1,0 +1,8 @@
+Here are a few picks I found.
+
+{"events":[
+{"title":"Example Jazz Night","start":"2099-01-08","end":"2099-01-08","time":"20:00","days":"","place":"Example Club, Washington","area":"DC","kind":"Jazz","url":"https://example.com/jazz","lat":38.91,"lng":-77.03,"note":"Made-up sample pick.","price":"$25"},
+{"title":"Example Winter Market","start":"2099-01-09","end":"2099-01-10","time":"","days":"Sat-Sun","place":"Example Square, Baltimore","area":"Baltimore","kind":"Market","url":"https://example.com/market","lat":39.29,"lng":-76.61,"note":"Made-up sample pick.","price":"Free"},
+{"title":"Bad link","start":"2099-01-09","end":"2099-01-09","place":"Nowhere","area":"DC","kind":"Jazz","url":"http://example.com","lat":38.9,"lng":-77.0},
+{"title":"Too far away","start":"2099-01-09","end":"2099-01-09","place":"New York","area":"DC","kind":"Jazz","url":"https://example.com/ny","lat":40.7,"lng":-74.0}
+]}
