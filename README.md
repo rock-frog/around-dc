@@ -4,6 +4,12 @@ Simple app to navigate what's happening around DC to help with ideation and plan
 
 A one-page web app for planning weekends around Washington, DC, Baltimore, Northern Virginia, Annapolis and Southern Maryland. It lists things to do (shows, comedy, jazz, markets, exhibits, sports, hikes, holiday lights, ice rinks, perfume shops and more), with food and drink spots near each pick, a map with distances, and a weekend plan.
 
+<p align="center">
+  <img src="screenshots/home.jpg" alt="Home screen with the cherry blossom header, search, kind tiles and a featured pick" width="260">
+  <img src="screenshots/map.jpg" alt="Map of DC with pins for picks and the starting point" width="260">
+  <img src="screenshots/plan.jpg" alt="Weekend plan with a saved pick and restaurants nearby" width="260">
+</p>
+
 This repository is a snapshot. The live app runs as a Claude artifact, and its picks are refreshed twice a week (Wednesday and Thursday mornings) by a scheduled Claude task that rewrites `events.json`. The copy here only changes when someone commits a newer `events.json`.
 
 ## What it does
@@ -39,6 +45,7 @@ GitHub Pages could host it later, but it is not turned on.
 | `shops.json` | Perfume shops and boutiques shown as year-round picks. |
 | `basemap.json` | Map data: roads, water, urban areas and town labels, built from Natural Earth. |
 | `hero.jpg` | The header photo (cherry blossoms and the Jefferson Memorial). |
+| `screenshots/` | Phone screenshots of the home screen, map and plan, shown above. |
 | `scripts/build.py` | Merges the raw pick lists into `events.json` and adds ids to `food.json`. |
 | `scripts/raw/` | The raw pick lists for DC, Northern Virginia and Maryland, and the raw food list. |
 | `scripts/map/` | Scripts used to build `basemap.json`, the header and parts of the interface, plus the map drawing code. |
