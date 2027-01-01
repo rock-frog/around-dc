@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Around DC</title>
-<meta name="claude:search" content="A weekend planner of things to do from Baltimore to Northern Virginia and Southern Maryland: jazz, comedy, theater, lights, skating, markets, exhibits, sports, hikes and perfume shops. Filter picks by day, area and kind, see them on a map with distances, save favorites into a weekend plan, rate them up or down, and see restaurants and bars near each pick. Like an events guide or a city weekend app.">
+<meta name="description" content="A weekend planner of things to do from Baltimore to Northern Virginia and Southern Maryland: jazz, comedy, theater, lights, skating, markets, exhibits, sports, hikes and perfume shops. Filter picks by day, area and kind, see them on a map with distances, save favorites into a weekend plan, rate them up or down, and see restaurants and bars near each pick. Like an events guide or a city weekend app.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -148,7 +148,7 @@ main{padding-bottom:96px}.toast{bottom:84px}
 </head>
 <body>
 <header class="band"><img class="heroimg" id="heroimg" alt="Cherry blossoms framing the Jefferson Memorial across the Tidal Basin"><div class="shade"></div><svg class="sky" viewBox="0 0 800 160" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false"><circle class="st" cx="30" cy="20" r="1"/><circle class="st" cx="120" cy="8" r="1.2"/><circle class="st" cx="210" cy="30" r="0.8"/><circle class="st" cx="300" cy="14" r="1"/><circle class="st" cx="470" cy="22" r="1.1"/><circle class="st" cx="520" cy="6" r="0.8"/><circle class="st" cx="650" cy="18" r="1"/><circle class="st" cx="720" cy="34" r="0.8"/><circle class="st" cx="780" cy="10" r="1.2"/><circle class="st" cx="-150" cy="24" r="1"/><circle class="st" cx="-300" cy="12" r="0.9"/><circle class="st" cx="900" cy="22" r="1"/><circle class="st" cx="1050" cy="12" r="0.9"/><path class="s" d="M-2000 160V146Q-1950 136-1900 146T-1800 146T-1700 146T-1600 146T-1500 146T-1400 146T-1300 146T-1200 146T-1100 146T-1000 146T-900 146T-800 146T-700 146T-600 146T-500 146T-400 146T-300 146T-200 146T-100 146T0 146T100 146T200 146T300 146T400 146T500 146T600 146T700 146T800 146T900 146T1000 146T1100 146T1200 146T1300 146T1400 146T1500 146T1600 146T1700 146T1800 146T1900 146T2000 146T2100 146T2200 146T2300 146T2400 146T2500 146T2600 146T2700 146T2800 146V160Z"/><path class="s" d="M38 146h120v-4H38zM44 142h108v-3H44zM46 118h104v-6H46zM50 112h96v-5H50z"/><rect class="s" x="52" y="118" width="5" height="26"/><rect class="s" x="63" y="118" width="5" height="26"/><rect class="s" x="74" y="118" width="5" height="26"/><rect class="s" x="85" y="118" width="5" height="26"/><rect class="s" x="96" y="118" width="5" height="26"/><rect class="s" x="107" y="118" width="5" height="26"/><rect class="s" x="118" y="118" width="5" height="26"/><rect class="s" x="129" y="118" width="5" height="26"/><rect class="s" x="140" y="118" width="5" height="26"/><path class="s" d="M391 146 395 24 400 12 405 24 409 146Z"/><rect x="190" y="150" width="180" height="2" fill="#e0927a" opacity=".55"/><rect x="430" y="150" width="90" height="2" fill="#e0927a" opacity=".45"/><path class="s" d="M540 146V126h64v-6h8v6h48v-6h8v6h64v20Z"/><path class="s" d="M610 126V112h70v14Z"/><path class="s" d="M618 112V100h54v12Z"/><path class="s" d="M622 100Q624 70 645 66Q666 70 668 100Z"/><path class="s" d="M640 66V56h10v10Z"/><path class="s" d="M643 56 645 48 647 56Z"/><rect class="w" x="548" y="128" width="3" height="5" opacity=".7"/><rect class="w" x="557" y="128" width="3" height="5" opacity=".7"/><rect class="w" x="566" y="128" width="3" height="5" opacity=".7"/><rect class="w" x="575" y="128" width="3" height="5" opacity=".7"/><rect class="w" x="584" y="128" width="3" height="5" opacity=".7"/><rect class="w" x="593" y="128" width="3" height="5" opacity=".7"/><rect class="w" x="668" y="128" width="3" height="5" opacity=".7"/><rect class="w" x="677" y="128" width="3" height="5" opacity=".7"/><rect class="w" x="686" y="128" width="3" height="5" opacity=".7"/><rect class="w" x="695" y="128" width="3" height="5" opacity=".7"/><rect class="w" x="704" y="128" width="3" height="5" opacity=".7"/><rect class="w" x="713" y="128" width="3" height="5" opacity=".7"/></svg><div class="wrap">
-<div class="top"><label class="loc"><small>Distances from</small><select id="homesel" aria-label="Distances from"></select></label><button id="refresh" class="rbtn" hidden>Find new picks</button></div>
+<div class="top"><label class="loc"><small>Distances from</small><select id="homesel" aria-label="Distances from"></select></label></div>
 <h1>Around DC</h1>
 <p class="sub"><span id="sub">Weekend picks from Baltimore to Chantilly</span></p>
 <nav aria-label="Views"></nav>
@@ -188,7 +188,8 @@ down:'<svg viewBox="0 0 24 24"><path d="M17 13V4h3v9zM17 13l-4 8c-1.7 0-2.5-1-2.
 fork:'<svg viewBox="0 0 24 24"><path d="M7 3v8M4 3v5a3 3 0 006 0V3M7 11v10M17 21V3c-2 1-3.5 4-3.5 8h3.5"/></svg>',
 pin:'<svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-12a7 7 0 0114 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>'};
 
-let BASE=[],SHOPS=[],EXTRA=[],EV=[],FOOD=[],SAVED=[],HOME={name:'Union Station',lat:38.8973,lng:-77.0063},byId={},marks={},db=null,canEdit=false,dbNote='';
+let BASE=[],SHOPS=[],EXTRA=[],EV=[],FOOD=[],SAVED=[],HOME={name:'Union Station',lat:38.8973,lng:-77.0063},byId={},marks={},canEdit=true,dbNote='';
+const MK='aroundDC.marks';
 let S={range:'wk0',areas:[],kinds:[],q:'',hidden:false,map:'region',sel:'',open:{},more:{}};
 
 function weekend(off){const t=today(),w=t.getDay();let s=w===6?add(t,-1):w===0?add(t,-2):add(t,5-w);s=add(s,7*off);const a=off===0&&s<t?t:s;return[ymd(a),ymd(add(s,2))]}
@@ -323,10 +324,8 @@ let roW=0;const ro=new ResizeObserver(()=>{const b=$('#mapbox');if(tab()!=='map'
 let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2600)}
 const busy={};
 async function mark(id,patch){const e=byId[id];if(!e)return;
- if(!db){toast('Saving isn\'t available in this view.');return}
- if(!canEdit){toast('View only. Only the owner can change saved picks.');return}
  if(busy[id])return;busy[id]=1;const cur=marks[id]||{};const nx={...cur,...patch,id,title:e.title,kind:e.kind,area:e.area,place:e.place,start:e.start,end:e.end,at:new Date().toISOString()};
- marks[id]=nx;render();try{await db.doc('marks/'+id).set(nx)}catch(err){marks[id]=cur;render();toast('That didn\'t save. Try again.')}busy[id]=0}
+ marks[id]=nx;render();try{localStorage.setItem(MK,JSON.stringify(marks))}catch(err){marks[id]=cur;render();toast('That didn\'t save. Your browser may be blocking storage.')}busy[id]=0}
 
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-f],[data-act],[data-m],[data-key],#f-hidden,#fbtn');if(!b)return;
  if(b.id==='fbtn'){const pn=$('#fpanel');pn.hidden=!pn.hidden;b.setAttribute('aria-expanded',!pn.hidden);return}
@@ -341,27 +340,6 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('[data-f],[data
  if(a==='up')mark(id,{vote:mk.vote===1?0:1});
  if(a==='down'){mark(id,{vote:mk.vote===-1?0:-1});if(mk.vote!==-1&&canEdit)toast('Hidden. Turn on Show hidden to see it again.')}});
 const AK=Object.keys(KC);
-async function refresh(){const b=$('#refresh');if(b.disabled)return;if(!db||!canEdit){toast('Only the owner can find new picks.');return}
- let sm=null;try{sm=await window.claude?.use?.('sample')}catch(err){}
- if(!sm){toast('Finding new picks isn\'t available in this view.');return}
- let web=false;try{web=!!(await sm.limits())?.webSearch}catch(err){}
- if(!web){toast('Web search isn\'t available here, so I can\'t look for new picks right now.');return}
- b.disabled=true;b.textContent='Searching the web…';
- const t=ymd(today()),end=ymd(add(today(),14)),have=EV.filter(e=>e.end>=t).map(e=>e.title).slice(0,150);
- const liked=Object.values(marks).filter(m=>m.vote===1||m.star).map(m=>m.title+' ('+m.kind+')').slice(0,15),disliked=Object.values(marks).filter(m=>m.vote===-1).map(m=>m.title+' ('+m.kind+')').slice(0,15);
- const prompt='Find real, current events and activities happening between '+t+' and '+end+' in the Washington DC region: DC, Northern Virginia (Arlington, Alexandria, Fairfax, Tysons, Reston, Chantilly, Manassas, Loudoun), Baltimore city and county, Howard County, Annapolis, Southern Maryland, and the Montgomery and Prince George\'s suburbs. The audience is two adults who have lived here for years and have seen every permanent Smithsonian exhibit, so prefer new exhibits, one-off events, comedy, theater, jazz, markets, festivals, sports, skating, lights, outdoor activities, food and drink events and adult classes. No concerts except jazz. No kids or family programs. '+(liked.length?'They liked: '+liked.join('; ')+'. ':'')+(disliked.length?'They did not like: '+disliked.join('; ')+'. ':'')+'Skip anything already in this list: '+have.join('; ')+'. Return up to 20 new picks, each with its own event page URL that you found in search results (never invent one). Reply only with JSON: {"events":[{"title":"","start":"YYYY-MM-DD","end":"YYYY-MM-DD","time":"HH:MM or empty","days":"","place":"Venue, Town","area":"one of: '+AREAS.join(' | ')+'","kind":"one of: '+AK.join(' | ')+'","url":"https://...","lat":0,"lng":0,"note":"one short sentence","price":""}]}';
- try{const r=await sm.json(prompt,{webSearch:true,modelTier:'default'});const list=Array.isArray(r?.events)?r.events:[];let n=0;
-  const known=new Set(EV.map(e=>(e.title+e.start).toLowerCase()));
-  for(const e of list){if(!e||typeof e.title!=='string'||!/^\d{4}-\d\d-\d\d$/.test(e.start||'')||!/^\d{4}-\d\d-\d\d$/.test(e.end||'')||!/^https:\/\//.test(e.url||''))continue;
-   const lat=Number(e.lat),lng=Number(e.lng);if(!(lat>37.8&&lat<39.8&&lng>-78.2&&lng<-75.9))continue;
-   if(e.end<t||known.has((e.title+e.start).toLowerCase()))continue;
-   const id=('x-'+e.title.toLowerCase().replace(/[^a-z0-9]+/g,'-').slice(0,40)+'-'+e.start.replace(/-/g,''));
-   const doc={id,title:e.title.slice(0,80),start:e.start,end:e.end<e.start?e.start:e.end,time:/^\d\d:\d\d$/.test(e.time||'')?e.time:'',days:String(e.days||'').slice(0,40),place:String(e.place||'').slice(0,80),area:AREAS.includes(e.area)?e.area:'DC',kind:AK.includes(e.kind)?e.kind:'Festival',url:e.url,lat,lng,note:String(e.note||'').slice(0,200),price:String(e.price||'').slice(0,30),added:new Date().toISOString()};
-   try{await db.doc('extra/'+id).set(doc);known.add((doc.title+doc.start).toLowerCase());n++}catch(err){}}
-  toast(n?'Added '+n+' new picks.':'No new picks turned up this time.')}
- catch(err){toast(err?.code==='rate_limited'?'Too many searches just now. Try again later.':err?.code==='not_granted'?'Finding new picks needs your OK first.':'The search didn\'t finish. Try again in a bit.')}
- b.disabled=false;b.textContent='Find new picks'}
-$('#refresh').addEventListener('click',refresh);
 $('#q').addEventListener('input',e=>{S.q=e.target.value;render()});
 $('#homesel').innerHTML=HOMES.map(([n])=>'<option>'+esc(n)+'</option>').join('');
 $('#homesel').addEventListener('change',e=>{const x=HOMES.find(z=>z[0]===e.target.value);if(!x)return;HOME={name:x[0],lat:x[1],lng:x[2]};try{localStorage.setItem('home',x[0])}catch(err){}render()});
@@ -377,23 +355,17 @@ addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;if(e
 async function heroPhoto(){try{const r=await fetch('hero.jpg');if(!r.ok)return;const u=URL.createObjectURL(await r.blob());const im=$('#heroimg');im.onload=()=>$('.band').classList.add('photo');im.src=u}catch(err){}}
 heroPhoto();
 async function load(){try{const[r1,r2]=await Promise.all([fetch('events.json'),fetch('food.json')]);const j=await r1.json();BASE=j.events||[];if(j.home)HOME=j.home;savedHome();FOOD=await r2.json();
-  if(j.updated)$('#sub').textContent=BASE.length+' weekend picks · updated '+fD(j.updated)}catch(err){$('#view').innerHTML='<p class="empty">The picks didn\'t load. Pull down to refresh.</p>';return}
+  if(j.updated)$('#sub').textContent=BASE.length+' weekend picks · updated '+fD(j.updated)}catch(err){$('#view').innerHTML='<p class="empty">The picks didn\'t load. Try reloading the page.</p>';return}
  try{const r=await fetch('shops.json');if(r.ok){const s=await r.json();if(Array.isArray(s?.shops))SHOPS=s.shops.filter(x=>typeof x.lat==='number'&&typeof x.lng==='number')}}catch(err){}
- try{const r=await fetch('saved.json');if(r.ok){const s=await r.json();if(Array.isArray(s))SAVED=s.filter(x=>typeof x.lat==='number'&&typeof x.lng==='number')}}catch(err){}
  rebuild();ro.observe(document.body);connect()}
 const nk=t=>String(t||'').toLowerCase().replace(/[^a-z]/g,'').slice(0,6);
 function rebuild(){const sh=SHOPS.filter(s=>!BASE.some(e=>e.kind==='Perfume'&&mi(e.lat,e.lng,s.lat,s.lng)<0.05&&nk(e.title)===nk(s.title)));const seen=new Set(BASE.concat(sh).map(e=>(e.title+e.start).toLowerCase()));EV=BASE.concat(sh,EXTRA.filter(e=>!seen.has((e.title+e.start).toLowerCase())));byId={};EV.forEach(e=>byId[e.id]=e);render()}
-async function connect(){try{db=await window.claude?.use?.('db')}catch(err){db=null}
- if(!db){dbNote='Saving isn\'t available in this view, so stars and thumbs won\'t stick here.';render();return}
- try{const u=await window.claude?.use?.('user');canEdit=u?!!(await u.isOwner()):true}catch(err){canEdit=false}
- if(!canEdit)dbNote='You\'re viewing a shared plan. Only the owner can save or rate picks.';
- const timer=setTimeout(()=>{if(!Object.keys(marks).length&&!dbNote){dbNote='Saved picks are slow to load. They\'ll appear when ready.';render()}},10000);
- if(canEdit)$('#refresh').hidden=false;
- db.collection('extra').onSnapshot(s=>{const x=[];s.docs.forEach(d=>{const e=d.data();if(e&&e.id&&e.title&&e.start&&e.end&&typeof e.lat==='number')x.push(e)});EXTRA=x;rebuild()},()=>{});
- db.collection('marks').onSnapshot(s=>{clearTimeout(timer);const m={};s.docs.forEach(d=>{const x=d.data();m[x.id||d.id]=x});marks=m;if(dbNote.startsWith('Saved picks'))dbNote='';render()},err=>{clearTimeout(timer);dbNote='Saved picks couldn\'t load right now.';render()})}
+function connect(){let m={};try{const v=JSON.parse(localStorage.getItem(MK)||'{}');if(v&&typeof v==='object'&&!Array.isArray(v))m=v}catch(err){}
+ marks=m;render()}
 
-const h=window.claude?.hot;const start=d=>{if(d&&typeof d==='object'&&d.range)S={...S,...d,open:d.open||{},more:d.more||{}};$('#q').value=S.q||'';load()};
-h?.snapshot?.(()=>S);if(h?.ready)h.ready(start);else start(h?.data??{});
+const VK='aroundDC.view';const start=d=>{if(d&&typeof d==='object'&&d.range)S={...S,...d,open:d.open||{},more:d.more||{}};$('#q').value=S.q||'';load()};
+addEventListener('pagehide',()=>{try{sessionStorage.setItem(VK,JSON.stringify(S))}catch(err){}});
+let sv={};try{sv=JSON.parse(sessionStorage.getItem(VK)||'{}')||{}}catch(err){}start(sv);
 }
 </script>
 </body>
