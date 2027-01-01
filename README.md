@@ -4,7 +4,9 @@ Simple app to navigate what's happening around DC to help with ideation and plan
 
 [![Tests](https://github.com/rock-frog/around-dc/actions/workflows/tests.yml/badge.svg)](https://github.com/rock-frog/around-dc/actions/workflows/tests.yml)
 
-**Live demo:** _coming soon (GitHub Pages link goes here)_
+### [Try the live demo](https://rock-frog.github.io/around-dc/)
+
+Open it on your phone and add it to your home screen to use it like an app.
 
 <p align="center">
   <img src="assets/screenshots/home.jpg" alt="Home screen with the cherry blossom header, search, kind tiles and a featured pick" width="260">
@@ -99,7 +101,7 @@ python3 scripts/find_picks.py --provider openai --model <model name>
 
 ## Import your Google Maps saves
 
-`scripts/import_saves.py` turns your saved lists from Google Maps into `data/saved.json`, and the app then shows your nearby saves under each pick. That file and the `saves/` folder are in `.gitignore`, so your places never go into the repository.
+`scripts/import_saves.py` turns your saved lists from Google Maps into `data/saved.json`, and the app then shows your nearby saves under each pick when you run it locally. That file and the `saves/` folder are in `.gitignore`, and the hosted site never asks for it, so your places never go online.
 
 1. Go to [Google Takeout](https://takeout.google.com), press **Deselect all**, tick **Saved**, and export. Download the zip when it's ready.
 2. Unzip it and copy the CSV files from its `Saved` folder (one per list, such as `Want to go.csv`) into a `saves/` folder in this repository.

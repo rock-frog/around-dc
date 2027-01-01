@@ -363,7 +363,7 @@ heroPhoto();
 async function load(){try{const[r1,r2]=await Promise.all([fetch('data/events.json'),fetch('data/food.json')]);const j=await r1.json();BASE=j.events||[];if(j.home)HOME=j.home;savedHome();FOOD=await r2.json();
   if(j.updated)$('#sub').textContent=BASE.length+' weekend picks · updated '+fD(j.updated)}catch(err){$('#view').innerHTML='<p class="empty">The picks didn\'t load. Try reloading the page.</p>';return}
  try{const r=await fetch('data/shops.json');if(r.ok){const s=await r.json();if(Array.isArray(s?.shops))SHOPS=s.shops.filter(x=>typeof x.lat==='number'&&typeof x.lng==='number')}}catch(err){}
- try{const r=await fetch('data/saved.json');if(r.ok){const s=await r.json();if(Array.isArray(s))SAVED=s.filter(x=>typeof x.lat==='number'&&typeof x.lng==='number')}}catch(err){}
+ if(/^(localhost|127\.|\[::1\]|10\.|192\.168\.)/.test(location.hostname))try{const r=await fetch('data/saved.json');if(r.ok){const s=await r.json();if(Array.isArray(s))SAVED=s.filter(x=>typeof x.lat==='number'&&typeof x.lng==='number')}}catch(err){}
  rebuild();ro.observe(document.body);connect()}
 const nk=t=>String(t||'').toLowerCase().replace(/[^a-z]/g,'').slice(0,6);
 function rebuild(){const sh=SHOPS.filter(s=>!BASE.some(e=>e.kind==='Perfume'&&mi(e.lat,e.lng,s.lat,s.lng)<0.05&&nk(e.title)===nk(s.title)));const seen=new Set(BASE.concat(sh).map(e=>(e.title+e.start).toLowerCase()));EV=BASE.concat(sh,EXTRA.filter(e=>!seen.has((e.title+e.start).toLowerCase())));byId={};EV.forEach(e=>byId[e.id]=e);render()}
